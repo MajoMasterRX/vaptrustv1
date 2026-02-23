@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const MAINTENANCE_MODE = true;
-const ALLOWED_IPS = ["90.76.216.179", "127.0.0.1", "::1"];
+const ALLOWED_IPS = ["90.76.216.179"];
 
 export function middleware(request) {
   if (!MAINTENANCE_MODE) return NextResponse.next();
@@ -19,9 +19,7 @@ export function middleware(request) {
   if (url.pathname === "/maintenance") return NextResponse.next();
 
   url.pathname = "/maintenance";
-  const response = NextResponse.rewrite(url);
-  response.headers.set("x-maintenance", "true"); // on ajoute un header
-  return response;
+  return NextResponse.rewrite(url);
 }
 
 export const config = {
