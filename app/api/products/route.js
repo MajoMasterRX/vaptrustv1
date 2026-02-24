@@ -11,8 +11,11 @@ export async function GET() {
 
   if (!base || !key || !secret) {
     return NextResponse.json(
-      { error: "Configuration WordPress manquante (WORDPRESS_URL, WC_CONSUMER_KEY, WC_CONSUMER_SECRET)" },
-      { status: 500 }
+      {
+        error:
+          "Configuration WordPress manquante (WORDPRESS_URL, WC_CONSUMER_KEY, WC_CONSUMER_SECRET)",
+      },
+      { status: 500 },
     );
   }
 
@@ -27,7 +30,7 @@ export async function GET() {
       headers: {
         Authorization: `Basic ${auth}`,
       },
-      next: { revalidate: 60 },
+      next: {},
     });
 
     if (!res.ok) {
@@ -47,7 +50,7 @@ export async function GET() {
               ? "Vérifiez les clés WooCommerce (Réglages > Avancé > REST API), utilisez Basic Auth (déjà activé ici) et qu’aucun plugin ne bloque l’API."
               : undefined,
         },
-        { status: res.status }
+        { status: res.status },
       );
     }
 
@@ -61,7 +64,7 @@ export async function GET() {
         message: err.message,
         hint: "Vérifiez que WordPress tourne et que WORDPRESS_URL dans .env.local est correct (ex: http://vaptrust ou http://localhost:8080).",
       },
-      { status: 502 }
+      { status: 502 },
     );
   }
 }

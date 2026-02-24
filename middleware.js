@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const MAINTENANCE_MODE = true;
-const ALLOWED_IPS = ["90.76.216.179"];
+const ALLOWED_IPS = ["192.168.1.47:3000", "192.168.1.47", "127.0.0.1", "::1"];
 
 export function middleware(request) {
   if (!MAINTENANCE_MODE) return NextResponse.next();

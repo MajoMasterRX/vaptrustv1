@@ -1,7 +1,6 @@
 "use client"; // ✅ obligatoire pour les hooks et state
 
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { addToCart } from "./Cart";
 
 const ProductsList = () => {
@@ -15,8 +14,9 @@ const ProductsList = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await axios.get(url);
-        setProducts(response.data);
+        const response = await fetch(url);
+        const data = await response.json();
+        setProducts(data);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -26,7 +26,8 @@ const ProductsList = () => {
     fetchProducts();
   }, [url]);
 
-  if (loading) return <p className="text-slate-400">Chargement des produits...</p>;
+  if (loading)
+    return <p className="text-slate-400">Chargement des produits...</p>;
   if (error) return <p className="text-red-400">Erreur : {error}</p>;
 
   return (
@@ -48,7 +49,7 @@ const ProductsList = () => {
               )}
               <h3 className="font-medium text-slate-100">{product.name}</h3>
               <p className="mt-1 text-slate-400">
-                Prix : {product.price} {product.currency}
+                Prix : {parseFloat(product.price).toFixed(2)} €
               </p>
               <button
                 onClick={() => addToCart(product)}
