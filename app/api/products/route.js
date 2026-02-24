@@ -55,7 +55,17 @@ export async function GET() {
     }
 
     const data = await res.json();
-    return NextResponse.json(data);
+
+    // Remplace les URLs internes Docker par l'URL publique
+    const fixed = data.map((product) => ({
+      ...product,
+      images: product.images.map((img) => ({
+        ...img,
+        src: img.src.replace("http://vaptrust", "https://vaptrust.com"),
+      })),
+    }));
+
+    return NextResponse.json(fixed);
   } catch (err) {
     console.error("Erreur fetch WordPress:", err);
     return NextResponse.json(
